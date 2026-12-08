@@ -1,0 +1,346 @@
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) {
+  --cinematic-cream: #fff7ed;
+  --cinematic-muted: #eadfd4;
+  --cinematic-glass: rgba(255, 244, 232, .075);
+  --cinematic-border: rgba(255, 255, 255, .22);
+  --cinematic-accent: #d78a56;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  padding-bottom: 72px;
+  background:
+    radial-gradient(ellipse at 68% 12%, rgba(119, 70, 38, .2), transparent 56%),
+    #17110d;
+  color: var(--cinematic-cream);
+  font-family: Georgia, serif;
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main {
+  position: relative;
+  z-index: 1;
+  padding-top: 96px;
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) {
+  width: min(1200px, calc(100% - 32px));
+  margin: clamp(150px, 35svh, 360px) auto 0;
+  padding: clamp(22px, 3vw, 40px);
+  border: 1px solid var(--cinematic-border);
+  border-radius: 16px;
+  background: var(--cinematic-glass) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--cinematic-cream);
+  scroll-margin-top: 112px;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  width: min(720px, calc(100% - 32px));
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0;
+  padding: 10px 24px;
+  border: 1px solid var(--cinematic-border);
+  border-radius: 14px;
+  background: var(--cinematic-glass);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--cinematic-cream);
+  flex-wrap: nowrap;
+  transform: translateX(-50%);
+  transition: transform 220ms ease, opacity 180ms ease;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav).is-hidden {
+  transform: translate(-50%, calc(-100% - 20px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav).is-hidden:focus-within {
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) nav {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  flex-wrap: nowrap;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) :is(a, span, b) {
+  color: var(--cinematic-cream);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .52);
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) nav a {
+  padding: 8px 0;
+  color: var(--cinematic-cream) !important;
+  font: 13px Arial, sans-serif;
+  text-decoration: none;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .52);
+}
+
+:is(.estate-brand, .health-brand, .construction-brand, .beauty-brand) {
+  flex-shrink: 0;
+  color: var(--cinematic-cream);
+  font-family: Georgia, serif;
+  text-decoration: none;
+}
+
+:is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) nav a:last-child {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  border-radius: 6px;
+  background: rgba(255, 244, 232, .08) !important;
+  color: var(--cinematic-cream) !important;
+}
+
+.health-nav .health-appointment,
+.construction-nav .construction-quote {
+  display: inline-flex;
+  width: auto;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  grid-template-columns: none;
+}
+
+:is(.estate-hero, .health-hero, .construction-hero, .beauty-hero) h1,
+:is(.estate-hero, .health-hero, .construction-hero, .beauty-hero) p {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .55);
+}
+
+:is(.estate-hero, .health-hero, .construction-hero, .beauty-hero) :is(h1, h2, p) {
+  color: var(--cinematic-cream) !important;
+}
+
+:is(.estate-hero, .health-hero, .construction-hero, .beauty-hero) > div > p:first-child {
+  color: #edc9a4 !important;
+}
+
+.estate-search {
+  border: 1px solid var(--cinematic-border);
+  border-radius: 12px;
+  background: var(--cinematic-glass);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.estate-search label {
+  color: var(--cinematic-cream);
+}
+
+.estate-search button,
+.health-hero a,
+.construction-hero a,
+.beauty-hero a,
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section button[type="submit"],
+.estate-heading button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--cinematic-accent);
+  color: #24170f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.health-hero {
+  background: transparent !important;
+}
+
+.estate-hero,
+.construction-hero {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.health-hero > div,
+.construction-hero > div,
+.beauty-hero > div {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--cinematic-border);
+  border-radius: 16px;
+  background: var(--cinematic-glass);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .12), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: var(--cinematic-cream);
+}
+
+.construction-hero > div {
+  width: min(680px, 100%);
+}
+
+.beauty-hero > div {
+  background: var(--cinematic-glass);
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) p {
+  color: var(--cinematic-muted) !important;
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) :is(h1, h2, h3, strong, a) {
+  color: var(--cinematic-cream) !important;
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) button:not([type="submit"]) {
+  color: var(--cinematic-cream) !important;
+}
+
+:is(.estate-grid article button, .agent-card, .health-trust > div, .health-service-grid article, .health-faq article, .construction-services article, .construction-grid article button, .construction-process article, .beauty-service-list button) {
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: rgba(255, 244, 232, .05);
+  color: var(--cinematic-cream);
+}
+
+:is(.estate-grid article button, .construction-grid article button) {
+  overflow: hidden;
+}
+
+.estate-grid article button:hover,
+.construction-grid article button:hover {
+  border-color: rgba(237, 201, 164, .65);
+}
+
+.estate-grid article div,
+.agent-card > div {
+  color: var(--cinematic-cream);
+}
+
+.estate-tag {
+  border: 1px solid var(--cinematic-border);
+  border-radius: 6px;
+  background: rgba(35, 25, 18, .72);
+  color: var(--cinematic-cream);
+}
+
+.health-trust > div,
+.health-service-grid article,
+.health-faq article,
+.construction-services article,
+.construction-process article {
+  border-color: rgba(255, 255, 255, .18);
+}
+
+.health-trust span,
+.health-service-grid p,
+.health-faq article p,
+.construction-services p {
+  color: var(--cinematic-muted);
+}
+
+.health-doctors,
+.health-doctors > div {
+  background: transparent !important;
+}
+
+.health-service-grid a,
+.estate-contact a,
+.beauty-service-list button.selected {
+  color: #edc9a4;
+}
+
+.project-filters button,
+.estate-heading button {
+  color: var(--cinematic-cream);
+}
+
+.beauty-service-list button {
+  grid-template-columns: 1fr 100px 70px;
+  padding: 18px 16px;
+}
+
+.beauty-gallery img {
+  border-radius: 12px;
+}
+
+.estate-modal-panel,
+.construction-modal-panel {
+  border: 1px solid var(--cinematic-border);
+  border-radius: 16px;
+  background: rgba(35, 25, 18, .96);
+  color: var(--cinematic-cream);
+}
+
+.estate-modal-panel p,
+.construction-modal-panel p {
+  color: var(--cinematic-muted);
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) .demo-notice {
+  right: auto;
+  bottom: 12px;
+  left: 50%;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  min-height: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--cinematic-border);
+  border-radius: 14px;
+  background: rgba(255, 244, 232, .1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .14), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translateX(-50%);
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) .demo-notice a {
+  border-radius: 6px;
+  background: var(--cinematic-accent);
+  color: #24170f;
+}
+
+:is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #edc9a4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main {
+    padding-top: 126px;
+  }
+
+  :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) {
+    width: calc(100% - 24px);
+    min-height: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    padding: 10px 14px;
+  }
+
+  :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) nav {
+    flex: 1 1 100%;
+    gap: 8px clamp(12px, 4vw, 18px);
+    flex-wrap: wrap;
+  }
+
+  :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) {
+    width: calc(100% - 24px);
+    padding: 22px 18px;
+  }
+
+  .health-hero > div,
+  .construction-hero > div,
+  .beauty-hero > div {
+    padding: 26px 20px;
+  }
+}

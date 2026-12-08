@@ -1,0 +1,139 @@
+.cinematic-section {
+  position: relative;
+  height: 300svh;
+  background: #10191a;
+}
+
+.cinematic-stage {
+  position: sticky;
+  top: 76px;
+  height: calc(100svh - 76px);
+  min-height: 500px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #182526;
+  perspective: 1400px;
+}
+
+.cinematic-stage--restaurant {
+  top: 0;
+  height: 100svh;
+}
+
+.cinematic-image,
+.cinematic-dish,
+.cinematic-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 54%;
+  transform: perspective(1400px) scale(var(--camera-scale, 1.02)) translate3d(var(--camera-x, 0%), var(--camera-y, 0%), 0) rotateY(var(--camera-tilt, 0deg));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.cinematic-stage--restaurant .cinematic-image {
+  filter: blur(var(--room-blur, 0px));
+}
+
+.cinematic-dish {
+  z-index: -1;
+  object-fit: cover;
+  opacity: var(--dish-reveal, 0);
+  transform: perspective(1400px) scale(var(--dish-scale, 1.14)) translate3d(var(--camera-x, 0%), var(--camera-y, 0%), 0);
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+.cinematic-shade {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 19, 20, .8), rgba(10, 19, 20, .28) 70%, rgba(10, 19, 20, .12)),
+    linear-gradient(0deg, rgba(10, 19, 20, .4), transparent 55%);
+}
+
+.cinematic-copy {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: clamp(24px, 9vw, 140px);
+  width: min(620px, calc(100% - 48px));
+  color: #fff;
+  transform: translateY(-50%);
+}
+
+.cinematic-eyebrow,
+.cinematic-scroll-cue {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.cinematic-eyebrow { color: #d3dfd8; }
+
+.cinematic-stage--restaurant .cinematic-shade {
+  background:
+    linear-gradient(90deg, rgba(33, 18, 10, .78), rgba(33, 18, 10, .18) 72%, rgba(33, 18, 10, .08)),
+    linear-gradient(0deg, rgba(37, 22, 12, .48), transparent 58%);
+}
+
+.cinematic-stage--restaurant .cinematic-eyebrow { color: #f0d7b4; }
+
+.cinematic-copy h2 {
+  max-width: 11ch;
+  margin: 20px 0;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: .96;
+}
+
+.cinematic-copy > p:not(.cinematic-eyebrow) {
+  max-width: 420px;
+  color: #e1e7e2;
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.65;
+}
+
+.cinematic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: #bedb74;
+  color: #17242a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cinematic-scroll-cue {
+  display: block;
+  margin-top: 56px;
+  color: #d3dfd8;
+  font-size: 9px;
+}
+
+@media (max-width: 800px) {
+  .cinematic-section { height: 260svh; }
+  .cinematic-stage { min-height: 420px; }
+  .cinematic-image { object-position: 58% center; }
+  .cinematic-stage--restaurant .cinematic-image { object-position: center; }
+  .cinematic-dish { object-position: center; }
+  .cinematic-copy { left: 7vw; width: 86vw; }
+  .cinematic-copy h2 { font-size: clamp(46px, 12vw, 68px); }
+  .cinematic-scroll-cue { margin-top: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-section { height: auto; }
+  .cinematic-stage { position: relative; top: auto; height: 70svh; min-height: 420px; }
+  .cinematic-image { transform: none; will-change: auto; }
+  .cinematic-stage--restaurant .cinematic-image { filter: blur(1px); }
+  .cinematic-dish { opacity: 1; transform: none; will-change: auto; }
+}

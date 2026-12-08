@@ -1,0 +1,762 @@
+.demo-theme-trigger {
+  position: fixed;
+  z-index: 80;
+  top: 16px;
+  right: 20px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  background: var(--demo-nav);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-nav-text);
+  cursor: pointer;
+  font: 600 12px Arial, sans-serif;
+}
+
+.demo-theme-trigger-swatches,
+.demo-theme-option-swatches {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.demo-theme-trigger-swatches i,
+.demo-theme-option-swatches i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid rgba(127, 127, 127, .35);
+  border-radius: 50%;
+}
+
+.demo-theme-trigger-swatches i + i,
+.demo-theme-option-swatches i + i {
+  margin-left: -5px;
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo {
+  --brown: var(--demo-page);
+  --cream: var(--demo-text);
+  --orange: var(--demo-accent);
+  background: var(--demo-page);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo :is(.glass-panel, .restaurant-nav) {
+  border-color: var(--demo-border);
+  background: var(--demo-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .07), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-nav {
+  background: var(--demo-nav);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-nav :is(.restaurant-brand, nav a) {
+  color: var(--demo-nav-text);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-kicker,
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .dish-grid span {
+  color: var(--demo-accent);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-hero-link,
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-reserve button {
+  background: var(--demo-accent);
+  color: var(--demo-on-accent);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-book,
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .menu-tabs button,
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-hero > p:not(.restaurant-kicker),
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-intro p:last-child,
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-visit p:last-child {
+  color: var(--demo-muted);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .dish-grid article {
+  border-color: var(--demo-border);
+  background: var(--demo-surface);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .menu-tabs button.active {
+  border-bottom-color: var(--demo-accent);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-reserve label {
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-demo .restaurant-reserve :is(input, select) {
+  border-color: var(--demo-border);
+  background: var(--demo-surface-strong);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="real-estate"] .estate-demo,
+.demo-theme-root[data-demo-category="healthcare"] .health-demo,
+.demo-theme-root[data-demo-category="construction"] .construction-demo,
+.demo-theme-root[data-demo-category="beauty-salon"] .beauty-demo {
+  --cinematic-cream: var(--demo-text);
+  --cinematic-muted: var(--demo-muted);
+  --cinematic-glass: var(--demo-surface);
+  --cinematic-border: var(--demo-border);
+  --cinematic-accent: var(--demo-accent);
+  background: var(--demo-page);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="real-estate"] .estate-demo {
+  --navy: var(--demo-accent);
+  --gold: var(--demo-accent);
+  --paper: var(--demo-page);
+}
+
+.demo-theme-root[data-demo-category="healthcare"] .health-demo {
+  --blue: var(--demo-accent);
+  --mint: var(--demo-surface);
+  --ink: var(--demo-text);
+  --paper: var(--demo-page);
+}
+
+.demo-theme-root[data-demo-category="construction"] .construction-demo {
+  --charcoal: var(--demo-page);
+  --concrete: var(--demo-surface);
+  --orange: var(--demo-accent);
+  --white: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="beauty-salon"] .beauty-demo {
+  --rose: var(--demo-accent);
+  --ivory: var(--demo-page);
+  --charcoal: var(--demo-text);
+}
+
+.demo-theme-root :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) {
+  border-color: var(--demo-border);
+  background: var(--demo-nav);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-nav-text);
+}
+
+.demo-theme-root :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) {
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+}
+
+.demo-theme-root :is(.health-hero > div, .construction-hero > div, .beauty-hero > div) {
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+}
+
+.demo-theme-root :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) :is(a, span, b, small) {
+  color: var(--demo-nav-text);
+}
+
+.demo-theme-root :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) nav a:last-child {
+  border-color: var(--demo-border);
+  background: var(--demo-surface);
+  color: var(--demo-nav-text);
+}
+
+.demo-theme-root :is(.estate-search, .agent-card, .estate-grid article button, .construction-grid article button) {
+  border-color: var(--demo-border);
+  background: var(--demo-surface);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-text);
+}
+
+.demo-theme-root :is(.estate-search, .estate-search label, .estate-search input, .estate-search select) {
+  color: var(--demo-text);
+}
+
+.demo-theme-root :is(.estate-search input, .estate-search select) {
+  background: var(--demo-surface-strong);
+}
+
+.demo-theme-root :is(.estate-search button, .health-hero a, .construction-hero a, .beauty-hero a, .health-appointment button, .construction-quote button, .estate-contact button, .beauty-booking button, .estate-heading button, .project-filters button.active) {
+  background-color: var(--demo-accent);
+  color: var(--demo-on-accent);
+}
+
+.demo-theme-root .restaurant-book {
+  border-color: var(--demo-border);
+}
+
+.demo-theme-root .estate-grid article div,
+.demo-theme-root .agent-card > div {
+  color: var(--demo-text);
+}
+
+.demo-theme-root .estate-tag {
+  border-color: var(--demo-border);
+  background: var(--demo-surface-strong);
+  color: var(--demo-text);
+}
+
+.demo-theme-root .construction-process {
+  background: var(--demo-surface);
+  color: var(--demo-text);
+}
+
+.demo-theme-root .construction-process article {
+  border-color: var(--demo-border);
+}
+
+.demo-theme-root .construction-services article,
+.demo-theme-root .construction-grid article button,
+.demo-theme-root .construction-modal-panel,
+.demo-theme-root .estate-modal-panel {
+  border-color: var(--demo-border);
+  background: var(--demo-surface);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-text);
+}
+
+.demo-theme-root .construction-modal-panel p {
+  color: var(--demo-accent);
+}
+
+.demo-theme-root .beauty-hero > div {
+  background: var(--demo-surface);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-text);
+}
+
+.demo-theme-root[data-demo-category="real-estate"] .estate-hero > div {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--demo-border);
+  border-radius: 16px;
+  background: var(--demo-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .07), inset 0 1px rgba(255, 255, 255, .1);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+}
+
+.demo-theme-root .beauty-service-list button.selected,
+.demo-theme-root .construction-services span,
+.demo-theme-root .construction-grid article span {
+  color: var(--demo-accent);
+}
+
+.demo-theme-root[data-demo-category] .demo-notice {
+  border: 1px solid var(--demo-border);
+  background: var(--demo-nav);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  color: var(--demo-nav-text);
+}
+
+.demo-theme-root[data-demo-category] .demo-notice a {
+  background: var(--demo-accent);
+  color: var(--demo-on-accent);
+}
+
+.demo-theme-root[data-color-mode="light"] .restaurant-demo :is(h1, h2, h3, p, .restaurant-brand, .restaurant-nav nav a) {
+  text-shadow: 0 1px 4px rgba(255, 255, 255, .4);
+}
+
+.demo-theme-root[data-color-mode="light"] :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) :is(.estate-hero, .health-hero, .construction-hero, .beauty-hero) :is(h1, h2, p) {
+  text-shadow: 0 1px 4px rgba(255, 255, 255, .4);
+}
+
+.demo-theme-root[data-color-mode="light"] :is(.estate-nav, .health-nav, .construction-nav, .beauty-nav) :is(a, span, b, small) {
+  text-shadow: 0 1px 4px rgba(255, 255, 255, .4);
+}
+
+.demo-theme-modal {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 10, 12, .68);
+  backdrop-filter: blur(5px);
+}
+
+.demo-theme-modal-panel {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid var(--demo-border);
+  border-radius: 18px;
+  background: var(--demo-surface-strong);
+  backdrop-filter: var(--demo-glass-filter);
+  -webkit-backdrop-filter: var(--demo-glass-filter);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+  color: var(--demo-text);
+  font-family: Arial, sans-serif;
+}
+
+.demo-theme-modal-panel h2 {
+  margin: 8px 40px 8px 0;
+  font: 32px/1.1 Georgia, serif;
+}
+
+.demo-theme-eyebrow {
+  margin: 0;
+  color: var(--demo-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.demo-theme-description {
+  margin: 0;
+  color: var(--demo-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.demo-theme-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--demo-border);
+  border-radius: 50%;
+  background: var(--demo-surface);
+  color: var(--demo-text);
+  cursor: pointer;
+  font: 24px/1 Arial, sans-serif;
+}
+
+.demo-theme-mode {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 16px;
+  padding: 4px;
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+  background: var(--demo-surface);
+}
+
+.demo-theme-mode button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--demo-muted);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.demo-theme-mode button[aria-pressed="true"] {
+  background: var(--demo-accent);
+  color: var(--demo-on-accent);
+}
+
+.demo-theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.demo-theme-custom {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 9px 12px;
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+  background: var(--demo-surface);
+  color: var(--demo-text);
+}
+
+.demo-theme-custom span {
+  display: grid;
+  gap: 4px;
+}
+
+.demo-theme-custom strong {
+  font-size: 13px;
+}
+
+.demo-theme-custom small {
+  color: var(--demo-muted);
+  font-size: 11px;
+}
+
+.demo-theme-custom input {
+  width: 44px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--demo-border);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.demo-theme-option {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+  background: var(--demo-surface);
+  color: var(--demo-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.demo-theme-option[aria-pressed="true"] {
+  border-color: var(--demo-accent);
+  box-shadow: 0 0 0 1px var(--demo-accent);
+}
+
+.demo-theme-option-swatches {
+  flex: 0 0 30px;
+}
+
+.demo-theme-option-swatches i {
+  width: 20px;
+  height: 20px;
+}
+
+.demo-theme-option-name {
+  overflow: hidden;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-theme-option-selected {
+  color: var(--demo-muted);
+  font-size: 10px;
+}
+
+.demo-theme-option[aria-pressed="true"] .demo-theme-option-selected {
+  color: var(--demo-accent);
+  font-weight: 700;
+}
+
+.demo-theme-root :is(button, a):focus-visible {
+  outline: 3px solid var(--demo-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1040px) {
+  .demo-theme-trigger {
+    top: 92px;
+    right: 12px;
+  }
+
+  .demo-theme-root[data-demo-category="restaurant"] .restaurant-content {
+    padding-top: 152px;
+  }
+
+  .demo-theme-root :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main {
+    padding-top: 152px;
+  }
+}
+
+@media (max-width: 700px) {
+  .demo-theme-trigger {
+    top: 112px;
+    min-height: 40px;
+  }
+
+  .demo-theme-root[data-demo-category="restaurant"] .restaurant-content {
+    padding-top: 170px;
+  }
+
+  .demo-theme-root :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main {
+    padding-top: 170px;
+  }
+
+  .demo-theme-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.demo-theme-root {
+  --demo-motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --demo-motion-press: cubic-bezier(.2, .75, .25, 1);
+  --demo-section-gap: clamp(88px, 12svh, 152px);
+  --demo-section-padding: clamp(28px, 4vw, 52px);
+}
+
+.demo-theme-root[data-demo-category="restaurant"] .restaurant-content main {
+  max-width: 1280px;
+  gap: clamp(96px, 14svh, 160px);
+}
+
+.demo-theme-root :is(.estate-demo, .health-demo, .construction-demo, .beauty-demo) main > section:not(.estate-hero):not(.health-hero):not(.construction-hero):not(.beauty-hero) {
+  margin: var(--demo-section-gap) auto 0;
+  padding: var(--demo-section-padding);
+  border-radius: 20px;
+}
+
+.demo-theme-root[data-demo-category="beauty-salon"] .beauty-demo main > .beauty-gallery {
+  width: min(1280px, calc(100% - 32px));
+  padding: clamp(8px, 2vw, 20px);
+}
+
+.demo-theme-root :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 420ms var(--demo-motion-ease),
+    color 260ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 420ms var(--demo-motion-ease),
+    opacity 260ms ease;
+}
+
+@media (hover: hover) {
+  .demo-theme-root :is(a, button):hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .demo-theme-root :is(.estate-grid article button, .construction-grid article button):hover {
+    transform: translateY(-5px) scale(1.012);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .2);
+  }
+
+  .demo-theme-root :is(.dish-grid article, .agent-card, .health-service-grid article, .health-faq article):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .16);
+  }
+
+  .demo-theme-root .beauty-service-list button:hover {
+    padding-left: 12px;
+  }
+
+  .demo-theme-root :is(.dish-grid article img, .estate-grid article img, .construction-grid article img, .health-hero img, .health-doctors img, .beauty-gallery img, .beauty-artists img) {
+    transition: transform 850ms var(--demo-motion-ease), filter 850ms var(--demo-motion-ease);
+  }
+
+  .demo-theme-root :is(.dish-grid article:hover img, .estate-grid article button:hover img, .construction-grid article button:hover img, .health-hero img:hover, .health-doctors img:hover, .beauty-gallery img:hover, .beauty-artists img:hover) {
+    transform: scale(1.035);
+    filter: saturate(1.06);
+  }
+}
+
+.demo-theme-root :is(a, button):active:not(:disabled) {
+  transform: translateY(0) scale(.97);
+  transition-duration: 110ms;
+  transition-timing-function: var(--demo-motion-press);
+}
+
+.demo-theme-root :is(input, select, textarea) {
+  transition: border-color 240ms ease, box-shadow 300ms var(--demo-motion-ease), background-color 240ms ease;
+}
+
+.demo-theme-root :is(input, select, textarea):focus-visible {
+  border-color: var(--demo-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--demo-accent) 24%, transparent);
+}
+
+.demo-theme-root :is(.restaurant-nav, .estate-nav, .health-nav, .construction-nav, .beauty-nav) {
+  transition: transform 520ms var(--demo-motion-ease), opacity 360ms ease;
+}
+
+.demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .agent-card, .health-service-grid article, .health-faq article, .beauty-service-list button) {
+  transition:
+    transform 520ms var(--demo-motion-ease),
+    box-shadow 520ms var(--demo-motion-ease),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    color 260ms ease,
+    padding 360ms var(--demo-motion-ease);
+}
+
+.demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .health-service-grid article) {
+  animation: demo-card-arrive 650ms var(--demo-motion-ease) backwards;
+}
+
+.demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .health-service-grid article):nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .health-service-grid article):nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .health-service-grid article):nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.demo-theme-root .health-faq article button {
+  transition: color 260ms ease, padding 360ms var(--demo-motion-ease);
+}
+
+.demo-theme-root .health-faq article button b {
+  transition: transform 360ms var(--demo-motion-ease), color 260ms ease;
+}
+
+.demo-theme-root .health-faq article button[aria-expanded="true"] b {
+  transform: scale(1.2);
+}
+
+.demo-theme-root .health-faq article p {
+  animation: demo-answer-arrive 360ms var(--demo-motion-ease) both;
+}
+
+.demo-theme-root .beauty-service-list button {
+  position: relative;
+  border-bottom-color: color-mix(in srgb, var(--demo-accent) 32%, transparent);
+}
+
+.demo-theme-root .beauty-service-list button::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--demo-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--demo-motion-ease);
+}
+
+.demo-theme-root .beauty-service-list button.selected::after {
+  transform: scaleX(1);
+}
+
+.demo-theme-root :is(.estate-modal, .construction-modal, .demo-theme-modal) {
+  animation: demo-backdrop-in 360ms ease both;
+}
+
+.demo-theme-root :is(.estate-modal, .construction-modal) {
+  z-index: 1100;
+}
+
+.demo-theme-root:has(.estate-modal) .estate-demo,
+.demo-theme-root:has(.construction-modal) .construction-demo {
+  z-index: 81;
+}
+
+.demo-theme-root :is(.estate-modal, .construction-modal, .demo-theme-modal).is-closing {
+  animation: demo-backdrop-out 260ms ease both;
+}
+
+.demo-theme-root :is(.estate-modal-panel, .construction-modal-panel, .demo-theme-modal-panel) {
+  animation: demo-panel-in 560ms var(--demo-motion-ease) both;
+}
+
+.demo-theme-root :is(.estate-modal, .construction-modal, .demo-theme-modal).is-closing > :is(.estate-modal-panel, .construction-modal-panel, .demo-theme-modal-panel) {
+  animation: demo-panel-out 260ms ease both;
+}
+
+.demo-theme-root .demo-theme-trigger {
+  transition:
+    transform 420ms var(--demo-motion-ease),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 420ms var(--demo-motion-ease);
+}
+
+.demo-theme-root .demo-theme-option[aria-pressed="true"] {
+  transform: scale(1.015);
+}
+
+.demo-status-toast {
+  animation: demo-toast-in 480ms var(--demo-motion-ease) both;
+}
+
+@keyframes demo-card-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes demo-answer-arrive {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes demo-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes demo-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes demo-panel-in {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes demo-panel-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(.985); }
+}
+
+@keyframes demo-toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px) scale(.98); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-theme-root :is(a, button):hover:not(:disabled),
+  .demo-theme-root :is(.estate-grid article button, .construction-grid article button):hover,
+  .demo-theme-root :is(.dish-grid article, .agent-card, .health-service-grid article, .health-faq article):hover,
+  .demo-theme-root :is(a, button):active:not(:disabled) {
+    transform: none;
+  }
+
+  .demo-theme-root :is(a, button, input, select, textarea),
+  .demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .agent-card, .health-service-grid article, .health-faq article, .beauty-service-list button),
+  .demo-theme-root .beauty-service-list button::after {
+    transition: none;
+  }
+
+  .demo-theme-root :is(.dish-grid article, .estate-grid article, .construction-grid article, .health-service-grid article),
+  .demo-theme-root .health-faq article p,
+  .demo-theme-root :is(.estate-modal, .construction-modal, .demo-theme-modal),
+  .demo-theme-root :is(.estate-modal-panel, .construction-modal-panel, .demo-theme-modal-panel),
+  .demo-status-toast {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .demo-theme-root {
+    --demo-section-gap: 68px;
+    --demo-section-padding: 24px 18px;
+  }
+
+  .demo-theme-root[data-demo-category="restaurant"] .restaurant-content main {
+    gap: 68px;
+  }
+
+  .demo-theme-root[data-demo-category="beauty-salon"] .beauty-demo main > .beauty-gallery {
+    padding: 8px;
+  }
+}
